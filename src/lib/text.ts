@@ -28,6 +28,13 @@ export function factsFromCaption(caption: string): { label: string; value: strin
   return out.slice(0, 12);
 }
 
+/** the details a reader sees: in Tamil, a line with no Tamil letter and no label is the caption's English search line
+ *  ("Madukkarai power cut Monday 30 Nov 10 AM to 3 PM | Coimbatore news") - it is not shown among the Tamil details */
+export function factsFor<T extends { label: string; value: string }>(facts: T[], lang: "ta" | "en"): T[] {
+  if (lang !== "ta") return facts;
+  return facts.filter((x) => x.label || /[\u0B80-\u0BFF]/.test(x.value) || !/[A-Za-z]{3}/.test(x.value));
+}
+
 /** story text -> lead sentence + short paragraphs (2 sentences each) for easy reading on phones */
 export function paragraphs(body: string, per = 2): { lead: string; rest: string[] } {
   const parts = clean(body).split(/(?<=[.!?।])\s+(?=\S)/u).map((s) => s.trim()).filter((s) => s && !isOutro(s));

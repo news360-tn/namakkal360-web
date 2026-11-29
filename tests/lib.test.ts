@@ -309,3 +309,37 @@ describe("SEO: the workers.dev duplicate is not indexed", () => {
     expect(isDirectWorker(new Request("https://news360-tn.pages.dev/namakkal"))).toBe(false);
   });
 });
+
+describe("site review 29 Nov: layout, reading and accessibility fixes", () => {
+  it("the lead picture fills a fixed side panel on wide screens (a tall photo cannot stretch the card)", async () => {
+    const { leadHtml } = await import("../src/lib/card");
+    const n = toRow({ story_id: "RN-9", headline_ta: "தலைப்பு", reel_script: "முதல் வரி.", images: ["https://r2/tall.jpg"] } as any);
+    const html = leadHtml(n, "ta");
+    expect(html).toContain("md:absolute md:inset-0"); expect(html).toContain("md:min-h-[320px]");
+  });
+  it("time and platform icons wrap instead of running off a narrow card; icons are 40 px tap targets", async () => {
+    const { cardHtml } = await import("../src/lib/card");
+    const n = { ...toRow({ story_id: "RN-10", headline_ta: "தலைப்பு", reel_link: "https://www.instagram.com/reel/AbC123/" } as any), fb_url: "https://www.facebook.com/reel/1", yt_url: "https://www.youtube.com/shorts/abcdef12" };
+    const html = cardHtml(n, "ta");
+    expect(html).toContain("flex-wrap"); expect(html).toContain("ml-auto flex"); expect(html).toContain("size-10"); expect(html).not.toContain("size-9 place-items-center");
+    expect(html.match(/aria-label="(Instagram|Facebook|YouTube)"/g)?.length).toBe(3);
+  });
+  it("an extra picture that cannot load hides its whole box; a card picture hides only itself (the icon tile shows)", async () => {
+    const { sketchImg } = await import("../src/lib/card");
+    expect(sketchImg("https://x/a.jpg", "", "c", true, true)).toContain("this.parentElement.style.display='none'");
+    expect(sketchImg("https://x/a.jpg", "", "c")).toContain("this.style.display='none'");
+  });
+  it("Tamil details leave out the caption's English search line; English keeps every line", async () => {
+    const { factsFor } = await import("../src/lib/text");
+    const facts = [{ label: "நேரம்", value: "10 AM - 3 PM" }, { label: "", value: "பராமரிப்புப் பணி நடைபெறும்." },
+      { label: "", value: "Madukkarai power cut Monday 30 Nov 10 AM to 3 PM | Coimbatore news" }, { label: "", value: "1800-123-456" }];
+    expect(factsFor(facts, "ta").map((x) => x.value)).toEqual(["10 AM - 3 PM", "பராமரிப்புப் பணி நடைபெறும்.", "1800-123-456"]);
+    expect(factsFor(facts, "en")).toHaveLength(4);
+  });
+  it("every interface word exists in both languages", async () => {
+    const { tr } = await import("../src/lib/i18n");
+    for (const k of ["skip", "searchBtn", "themeBtn", "toTop", "results", "missing", "missingSub", "goHome", "pickDistrict", "photoN"] as const) {
+      expect(tr("ta", k)).toBeTruthy(); expect(tr("en", k)).toBeTruthy(); expect(tr("ta", k)).not.toBe(tr("en", k));
+    }
+  });
+});

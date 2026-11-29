@@ -1,0 +1,24 @@
+---
+/* "Page not found" (a wrong link, a removed story): the normal page frame with a clear way back - never a bare line of text.
+   The page that shows it sets status 404; it is kept out of search engines. */
+import Base from "../layouts/Base.astro";
+import { langOf, tr } from "../lib/i18n";
+import { DISTRICTS } from "../lib/geo";
+
+const lang = langOf(Astro.url.searchParams.get("lang") ?? Astro.cookies.get("lang")?.value);
+const tl = (p: string) => (lang === "en" ? `${p}?lang=en` : p);
+---
+<Base lang={lang} title={tr(lang, "missing")} description={tr(lang, "missingSub")} noindex>
+  <section class="mx-auto my-8 max-w-[640px] rounded-xl border border-line bg-surface p-7 text-center max-sm:my-4 max-sm:p-5">
+    <p aria-hidden="true" class="font-head text-[44px] leading-none font-bold text-accent">404</p>
+    <h1 class="mt-3 font-head text-[clamp(21px,4vw,28px)] leading-tight font-bold text-balance">{tr(lang, "missing")}</h1>
+    <p class="mx-auto mt-2 max-w-[440px] text-[15px] text-mute">{tr(lang, "missingSub")}</p>
+    <a href={tl("/")} class="mt-5 inline-flex h-12 items-center justify-center rounded-lg bg-accent px-6 font-semibold text-accent-ink transition hover:brightness-110 active:scale-[.98]">{tr(lang, "goHome")}</a>
+    <h2 class="mt-7 text-[13px] font-semibold text-mute">{tr(lang, "pickDistrict")}</h2>
+    <nav aria-label={tr(lang, "pickDistrict")} class="mt-2.5 flex flex-wrap justify-center gap-2">
+      {DISTRICTS.map((x) => (
+        <a href={tl(`/${x.id}`)} class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface pr-4 pl-2 text-[14px] font-semibold transition hover:border-accent active:scale-95">
+          <img src={`/brand/${x.id}.webp`} alt="" width="28" height="28" loading="lazy" class="size-7 rounded-full" />{lang === "ta" ? x.short_ta : x.short_en}</a>))}
+    </nav>
+  </section>
+</Base>

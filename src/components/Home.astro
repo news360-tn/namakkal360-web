@@ -22,7 +22,8 @@ const db = (env as any).DB as D1Database;
 const pg = Math.max(1, Math.min(500, parseInt(sp.get("page") ?? "1", 10) || 1));
 const [{ items, total }, alerts, stats] = await Promise.all([
   list(db, { ...f, page: pg - 1 }),
-  pg > 1 || (f.type && f.type !== "power") ? Promise.resolve([]) : powerAlerts(db, f),
+  // pinned power cuts belong to the plain list: not to a search (they are not search results) and not to a past day
+  pg > 1 || f.q || (f.date && !["today", "week"].includes(f.date)) || (f.type && f.type !== "power") ? Promise.resolve([]) : powerAlerts(db, f),
   hub && pg === 1 ? districtStats(db) : Promise.resolve({} as Awaited<ReturnType<typeof districtStats>>)]);
 const pages = Math.max(1, Math.ceil(total / PAGE));
 const rest = items.filter((n) => !alerts.some((a) => a.id === n.id));
@@ -33,6 +34,12 @@ const dName = d ? (lang === "ta" ? d.ta : d.en) : "";
 const taluks = d?.taluks ?? [];
 const home = d ? `/${d.id}` : "/";
 const heading = [f.place && tk ? placeOf(tk.id, f.place)?.[lang] : tk?.[lang], f.type ? typeOf(f.type)[lang] : ""].filter(Boolean).join(" · ") || tr(lang, "latest");
+// after a search the heading says what was searched ("Search results: மின்தடை")
+const shown = f.q ? `${tr(lang, "results")}: ${f.q}` : heading;
+// a search on the all-district home shows its results first (no intro, no district cards above them)
+const intro = hub && !f.q;
+// choosing a type / date reloads the page: it opens at the list again, not at the top
+const listAt = `${home}#latest`;
 
 /** link that keeps the other filters (and the language) */
 function link(change: Partial<Record<keyof Filter | "pg", string | undefined>>) {
@@ -50,7 +57,7 @@ const off = "border-line bg-surface text-ink hover:border-mute";
 const on = "border-accent bg-accent text-accent-ink";
 const row = "flex flex-wrap gap-1.5 py-0.5";      // every taluk and type always visible (wraps to the next line, no hidden sideways scroll)
 const pill = "h-10 min-w-44 appearance-none rounded-lg border border-line bg-surface pr-10 pl-3.5 text-[14px] font-semibold text-ink outline-none focus:border-accent";
-const sel = "h-11 w-full appearance-none rounded-lg border border-line bg-surface pr-10 pl-3 text-[14.5px] font-semibold text-ink outline-none focus:border-accent";
+const sel = "h-11 w-full appearance-none rounded-lg border border-line bg-surface pr-10 pl-3 text-[16px] font-semibold text-ink outline-none focus:border-accent";      // 16 px: phones do not zoom the page on tap
 const caret = '<svg aria-hidden="true" class="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const pageBtn = "grid h-10 min-w-10 place-items-center rounded-lg border px-3 text-sm font-semibold transition active:scale-95";
 const dateOpts: [string, string][] = [["", tr(lang, "anyDay")], ["today", tr(lang, "today")], ["yesterday", tr(lang, "yesterday")], ["week", tr(lang, "week")]];
@@ -69,14 +76,14 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
     : d ? `${dName} ${tr(lang, "aboutOne")} ${taluks.map((t) => t[lang]).join(", ")}.` : undefined}
   jsonld={[{ "@context": "https://schema.org", "@type": "WebSite", name: "News 360", url: siteOrigin(Astro.url) + "/", inLanguage: ["ta", "en"] }]}>
   {/* all-district home: one card per district (its own logo), with today's count and its newest headline */}
-  {hub ? (<Fragment>
+  {hub ? (!intro ? <h1 class="sr-only">{tr(lang, "hubTitle")}</h1> : <Fragment>
     <section class="my-5 rounded-xl border border-line bg-surface p-6 max-sm:my-3 max-sm:p-4">
       <p class="text-[12.5px] font-semibold tracking-wide text-accent uppercase">News 360</p>
       <h1 class="mt-1 font-head text-[clamp(22px,4vw,34px)] leading-tight font-bold text-balance">{tr(lang, "hubTitle")}</h1>
       <p class="mt-1.5 max-w-[680px] text-[14.5px] text-mute max-sm:text-[13.5px]">{tr(lang, "hubSub")}</p>
       <p class="mt-3 inline-flex items-center gap-2 rounded-lg bg-raise px-3 py-2 text-[13px] font-medium text-mute">📰 {tr(lang, "sourceNote")}</p>
     </section>
-    <nav aria-label="Districts" class="grid grid-cols-4 gap-3 max-lg:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-2.5">
+    <nav aria-label={tr(lang, "pickDistrict")} class="grid grid-cols-4 gap-3 max-lg:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-2.5">
       {DISTRICTS.map((x) => { const st = stats[x.id]; return (
         <a href={lang === "en" ? `/${x.id}?lang=en` : `/${x.id}`} data-district={x.id}
           class="group flex min-h-[132px] flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-accent active:scale-[.98] max-sm:min-h-[120px] max-sm:p-3">
@@ -98,7 +105,7 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
   </Fragment>) : (
   <section class="my-5 grid overflow-hidden rounded-xl border border-line bg-surface sm:grid-cols-[1.1fr_1fr] max-sm:my-3">
     <div class="flex flex-col gap-2 p-6 max-sm:order-2 max-sm:p-4">
-      <a href={lang === "en" ? "/?lang=en" : "/"} class="inline-flex min-h-8 items-center text-[13px] font-semibold text-accent hover:underline">← {tr(lang, "allDistricts")}</a>
+      <a href={lang === "en" ? "/?lang=en" : "/"} class="inline-flex min-h-10 w-fit items-center text-[13.5px] font-semibold text-accent hover:underline">← {tr(lang, "allDistricts")}</a>
       <div class="flex items-center gap-3">
         <img src={`/brand/${d!.id}.webp`} alt="" width="52" height="52" class="size-13 shrink-0 rounded-full border border-line max-sm:size-11" />
         <h1 class="font-head text-[clamp(24px,3.6vw,34px)] leading-tight font-bold">{tk ? tk[lang] : `${dName} ${tr(lang, "districtWord")}`}</h1>
@@ -128,7 +135,7 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
   )}
 
   <!-- phones: compact dropdowns instead of many rows of buttons -->
-  <form action={home} method="get" class:list={["grid grid-cols-2 gap-2 sm:hidden", hub && "mt-4"]}>
+  <form action={listAt} method="get" class:list={["grid grid-cols-2 gap-2 sm:hidden", hub && "mt-4"]}>
     {lang === "en" && <input type="hidden" name="lang" value="en" />}
     {f.q && <input type="hidden" name="q" value={f.q} />}
     {d && <label class:list={["flex flex-col gap-1 text-[12px] font-semibold text-mute", !tk && "col-span-2"]}>{tr(lang, "area")}
@@ -151,11 +158,12 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
     <label class="flex flex-col gap-1 text-[12px] font-semibold text-mute">{tr(lang, "day")}
       <span class="relative block w-full sm:w-auto"><select name="date" onchange="this.form.submit()" class={sel}>
         {dateOpts.map(([v, l]) => <option value={v} selected={(f.date ?? "") === v}>{l}</option>)}
+        {f.date && /^\d/.test(f.date) && <option value={f.date} selected>{f.date}</option>}
       </select><Fragment set:html={caret} /></span></label>
   </form>
 
   <!-- desktop: type + date as two dropdowns (only the taluks are buttons) -->
-  <form action={home} method="get" class="mt-3.5 mb-1.5 flex items-center gap-2.5 max-sm:hidden">
+  <form action={listAt} method="get" class="mt-3.5 mb-1.5 flex items-center gap-2.5 max-sm:hidden">
     {Object.entries({ taluk: f.taluk, place: f.place, q: f.q, lang: lang === "en" ? "en" : undefined }).filter(([, v]) => v).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
     <label class="flex items-center gap-2 text-[13px] font-semibold text-mute">{tr(lang, "kind")}
       <span class="relative block w-full sm:w-auto"><select name="type" onchange="this.form.submit()" class={pill}>
@@ -171,10 +179,10 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
 
   <div id="latest" class="mt-6 mb-3 flex scroll-mt-32 items-end justify-between gap-3">
     <div>
-      <h2 class="font-head text-xl font-bold">{heading}</h2>
+      <h2 class="font-head text-xl font-bold [overflow-wrap:anywhere]">{shown}</h2>
       <span class="block text-[13px] font-medium text-mute">{total} {tr(lang, "stories")}{pages > 1 && ` · ${tr(lang, "page")} ${pg} / ${pages}`}</span>
     </div>
-    {(f.taluk || f.type || f.date || f.q) && <a href={lang === "en" ? `${home}?lang=en` : home} class="text-[13px] font-semibold text-accent hover:underline">{tr(lang, "showAll")}</a>}
+    {(f.taluk || f.type || f.date || f.q) && <a href={lang === "en" ? `${home}?lang=en` : home} class="inline-flex min-h-10 shrink-0 items-center text-[13.5px] font-semibold text-accent hover:underline">{tr(lang, "showAll")}</a>}
   </div>
 
   <Fragment set:html={alerts.map((n) => alertHtml(n, lang, hub)).join("")} />
@@ -184,7 +192,7 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
   </section>
   {!items.length && !alerts.length && <p class="rounded-xl border border-dashed border-line bg-surface py-10 text-center text-mute">{tr(lang, "empty")}</p>}
   {pages > 1 && (
-    <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center justify-center gap-1.5">
+    <nav aria-label={tr(lang, "page")} class="mt-8 flex flex-wrap items-center justify-center gap-1.5">
       {pg > 1 && <a href={link({ pg: String(pg - 1) })} rel="prev" class:list={[pageBtn, "border-line bg-surface hover:border-mute"]}>‹ {tr(lang, "prev")}</a>}
       {nums.map((x) => x === "…"
         ? <span class="px-1 text-mute">…</span>
@@ -194,9 +202,9 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
     </nav>
   )}
 
-  <button id="toTop" type="button" aria-label="Back to top"
+  <button id="toTop" type="button" aria-label={tr(lang, "toTop")}
     class="pointer-events-none fixed right-4 bottom-5 z-40 grid size-[46px] translate-y-2.5 place-items-center rounded-full bg-accent text-accent-ink opacity-0 shadow-lg transition data-[on]:pointer-events-auto data-[on]:translate-y-0 data-[on]:opacity-100">
-    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
 </Base>
 

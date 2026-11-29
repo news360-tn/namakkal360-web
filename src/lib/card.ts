@@ -56,17 +56,18 @@ export const links = (n: News): [Platform, string][] =>
 export function sourceHtml(n: News, lang: Lang, cls = ""): string {
   const name = sourceName(n.source_url, lang);
   if (!name) return "";
-  return `<a href="${esc(n.source_url)}" target="_blank" rel="noopener nofollow" class="relative z-10 inline-flex min-h-8 max-w-full items-center gap-1 truncate text-[12.5px] font-semibold text-mute hover:text-accent ${cls}"><span aria-hidden="true">📰</span><span class="truncate">${esc(tr(lang, "source"))}: <span class="text-ink underline decoration-line underline-offset-2">${esc(name)}</span></span></a>`;
+  return `<a href="${esc(n.source_url)}" target="_blank" rel="noopener nofollow" class="relative z-10 inline-flex min-h-9 max-w-full items-center gap-1 truncate text-[12.5px] font-semibold text-mute hover:text-accent ${cls}"><span aria-hidden="true">📰</span><span class="truncate">${esc(tr(lang, "source"))}: <span class="text-ink underline decoration-line underline-offset-2">${esc(name)}</span></span></a>`;
 }
 
-/** the news photo as a pencil sketch (the #sketch filter in Base.astro) on a paper-white tile */
-export const sketchImg = (src: string, alt: string, cls: string, lazy = true) =>
-  `<img src="${esc(src)}" alt="${esc(alt)}" ${lazy ? 'loading="lazy" decoding="async"' : ""} onerror="this.style.display='none'" class="${cls} relative bg-white object-cover [filter:url(#sketch)]">`;
+/** the news photo as a pencil sketch (the #sketch filter in Base.astro) on a paper-white tile.
+ *  A picture that cannot load hides itself (the type icon behind it shows) or, with hideBox, its whole box (no empty white frame). */
+export const sketchImg = (src: string, alt: string, cls: string, lazy = true, hideBox = false) =>
+  `<img src="${esc(src)}" alt="${esc(alt)}" ${lazy ? 'loading="lazy" decoding="async"' : ""} onerror="${hideBox ? "this.parentElement.style.display='none'" : "this.style.display='none'"}" class="${cls} relative bg-white object-cover [filter:url(#sketch)]">`;
 
 /** the type icon tile behind a picture: it shows when the picture is missing or cannot load */
-export const picTile = (n: News, img: string, imgCls: string, lazy = true) => {
+export const picTile = (n: News, img: string, imgCls: string, lazy = true, box = "relative block size-full") => {
   const t = typeOf(n.type);
-  return `<span class="relative block size-full"><span aria-hidden="true" class="absolute inset-0 grid place-items-center ${t.text} ${t.soft}">${icon(n.type)}</span>${img ? sketchImg(img, "", imgCls, lazy) : ""}</span>`;
+  return `<span class="${box}"><span aria-hidden="true" class="absolute inset-0 grid place-items-center ${t.text} ${t.soft}">${icon(n.type)}</span>${img ? sketchImg(img, "", imgCls, lazy) : ""}</span>`;
 };
 
 /** one news card. The headline is the card's link (it covers the card); source and platform links sit above it. */
@@ -74,16 +75,16 @@ export function cardHtml(n: News, lang: Lang, withDistrict = false): string {
   const t = typeOf(n.type), img = picOf(n, 0);
   const pic = picTile(n, img, "size-full transition duration-500 group-hover:scale-[1.03]");
   const plat = links(n).map(([k, u]) =>
-    `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${PLATFORM[k].name}" title="${PLATFORM[k].name}" class="relative z-10 grid size-9 place-items-center rounded-full border border-line bg-surface ${PLATFORM[k].cls} transition hover:border-current active:scale-95">${platformSvg(k)}</a>`).join("");
+    `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${PLATFORM[k].name}" title="${PLATFORM[k].name}" class="relative z-10 grid size-10 place-items-center rounded-full border border-line bg-surface ${PLATFORM[k].cls} transition hover:border-current active:scale-95">${platformSvg(k)}</a>`).join("");
   return `<article class="group relative flex animate-rise flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-16px_rgba(14,22,33,.35)] max-sm:flex-row">
     <div class="aspect-video w-full overflow-hidden border-b border-line bg-white max-sm:aspect-auto max-sm:w-[110px] max-sm:shrink-0 max-sm:border-r max-sm:border-b-0">${pic}</div>
     <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-4 max-sm:p-3">
       <p class="flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold whitespace-nowrap text-mute"><span class="size-2 shrink-0 rounded-full ${t.bg}"></span><b class="${t.text}">${esc(t[lang])}</b><span class="truncate">· ${esc(where(n, lang, withDistrict))}</span></p>
       <h3 class="font-head text-[16.5px] leading-snug font-semibold text-ink max-sm:text-[15px]"><a href="${href(n, lang)}" class="after:absolute after:inset-0 hover:text-accent">${esc(title(n, lang))}</a></h3>
       ${sourceHtml(n, lang)}
-      <div class="mt-auto flex items-center justify-between gap-2 pt-1.5">
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1.5">
         <span class="text-[12.5px] font-medium text-mute">${esc(when(n, lang))}</span>
-        ${plat ? `<span class="flex gap-1.5">${plat}</span>` : ""}
+        ${plat ? `<span class="ml-auto flex gap-1.5">${plat}</span>` : ""}
       </div>
     </div></article>`;
 }
@@ -92,7 +93,7 @@ export function cardHtml(n: News, lang: Lang, withDistrict = false): string {
 export function alertHtml(n: News, lang: Lang, withDistrict = false): string {
   const pos = (h: number) => Math.max(0, Math.min(100, ((h - 6) / 16) * 100)).toFixed(1);
   const bar = n.power_from != null && n.power_to != null
-    ? `<span class="relative mt-2 block h-1.5 rounded-full bg-line"><span class="absolute inset-y-0 rounded-full bg-t-power" style="left:${pos(n.power_from)}%;right:${(100 - +pos(n.power_to)).toFixed(1)}%"></span></span>` : "";
+    ? `<span aria-hidden="true" class="relative mt-2 block h-1.5 rounded-full bg-line"><span class="absolute inset-y-0 rounded-full bg-t-power" style="left:${pos(n.power_from)}%;right:${(100 - +pos(n.power_to)).toFixed(1)}%"></span></span>` : "";
   return `<a href="${href(n, lang)}" class="mb-3 flex items-center gap-3.5 rounded-xl border border-line border-l-4 border-l-t-power bg-surface p-4 transition hover:shadow-[0_12px_32px_-16px_rgba(14,22,33,.35)] active:scale-[.99]">
     <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-wait-bg text-t-power">${icon("power", "size-6")}</span>
     <span class="min-w-0 flex-1"><span class="block truncate text-[12.5px] font-semibold text-mute"><b class="text-t-power">${esc(tr(lang, "power"))}</b> · ${esc(where(n, lang, withDistrict))} · ${esc(when(n, lang))}</span>
@@ -107,15 +108,15 @@ export function leadHtml(n: News, lang: Lang, withDistrict = false): string {
   const plat = links(n).map(([k, u]) =>
     `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${PLATFORM[k].name}" title="${PLATFORM[k].name}" class="relative z-10 grid size-10 place-items-center rounded-full border border-line bg-surface ${PLATFORM[k].cls} transition hover:border-current active:scale-95">${platformSvg(k, "size-5")}</a>`).join("");
   return `<article class="group relative col-span-full grid animate-rise overflow-hidden rounded-xl border border-line bg-surface transition hover:shadow-[0_12px_32px_-16px_rgba(14,22,33,.35)] md:grid-cols-[1.25fr_1fr]">
-    <div class="aspect-video w-full overflow-hidden border-b border-line bg-white md:aspect-auto md:min-h-[260px] md:border-r md:border-b-0">${picTile(n, img, "size-full transition duration-500 group-hover:scale-[1.02]", false)}</div>
+    <div class="relative aspect-video w-full overflow-hidden border-b border-line bg-white md:aspect-auto md:min-h-[320px] md:border-r md:border-b-0">${picTile(n, img, "size-full transition duration-500 group-hover:scale-[1.02]", false, "relative block size-full md:absolute md:inset-0")}</div>
     <div class="flex min-w-0 flex-col gap-2.5 p-5 max-sm:p-4">
-      <p class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-mute"><span class="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold tracking-wide text-accent-ink uppercase">${esc(tr(lang, "lead"))}</span><span class="size-2 shrink-0 rounded-full ${t.bg}"></span><b class="${t.text}">${esc(t[lang])}</b><span class="truncate">· ${esc(where(n, lang, withDistrict))}</span></p>
+      <p class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-mute"><span class="rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold tracking-wide text-accent-ink uppercase">${esc(tr(lang, "lead"))}</span><span class="size-2 shrink-0 rounded-full ${t.bg}"></span><b class="${t.text}">${esc(t[lang])}</b><span class="truncate">· ${esc(where(n, lang, withDistrict))}</span></p>
       <h2 class="font-head text-[clamp(21px,2.6vw,29px)] leading-tight font-bold text-balance text-ink"><a href="${href(n, lang)}" class="after:absolute after:inset-0 hover:text-accent">${esc(title(n, lang))}</a></h2>
       <p class="line-clamp-4 text-[15px] leading-relaxed text-mute">${esc(sum)}</p>
       ${sourceHtml(n, lang)}
-      <div class="mt-auto flex items-center justify-between gap-2 pt-1.5">
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1.5">
         <span class="text-[13px] font-medium text-mute">${esc(when(n, lang))}</span>
-        ${plat ? `<span class="flex gap-2">${plat}</span>` : ""}
+        ${plat ? `<span class="ml-auto flex gap-2">${plat}</span>` : ""}
       </div>
     </div></article>`;
 }

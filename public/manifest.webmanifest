@@ -1,15 +1,24 @@
 {
-  "name": "நாமக்கல் 360 - Namakkal 360",
-  "short_name": "நாமக்கல் 360",
-  "description": "Namakkal district news - every taluk and town, in Tamil and English.",
+  "name": "News 360 - 7 மாவட்ட ஊர் செய்திகள்",
+  "short_name": "News 360",
+  "description": "Local news from Namakkal, Coimbatore, Salem, Erode, Karur, Tirupur and Trichy districts - in Tamil and English.",
   "lang": "ta",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fafaf9",
-  "theme_color": "#0b5d3b",
+  "background_color": "#edf0f5",
+  "theme_color": "#ffffff",
   "icons": [
-    { "src": "/logo-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

@@ -7,16 +7,23 @@ import { get, related } from "../../lib/news";
 import { typeOf } from "../../lib/types";
 import { talukOf, districtOf } from "../../lib/geo";
 import { cardHtml, icon, placeName, title, when, links, PLATFORM, platformSvg, sketchImg, picTile } from "../../lib/card";
-import { sourceName, picOf } from "../../lib/news";
+import { sourceName, picOf, type News } from "../../lib/news";
 import { safeLine, CORRECTION } from "../../lib/safe";
 import { siteOrigin } from "../../lib/site";
-import { paragraphs } from "../../lib/text";
+import { paragraphs, factsFor } from "../../lib/text";
+import Missing from "../../components/Missing.astro";
 
 const lang = langOf(Astro.url.searchParams.get("lang") ?? Astro.cookies.get("lang")?.value);
-const n = await get((env as any).DB as D1Database, Astro.params.id ?? "");
-if (!n) return new Response("Not found", { status: 404 });
-const more = await related((env as any).DB as D1Database, n, 3).catch(() => []);
+const found = await get((env as any).DB as D1Database, Astro.params.id ?? "");
+// a story that is not there: the friendly "not found" page below (status 404). The empty story only lets the lines here run.
+const n: News = found ?? { id: "", district: "namakkal", day: "2026-01-01", time: "", taluk: "", place: "", type: "civic", title_ta: "", title_en: "", body_ta: "", body_en: "",
+  facts: [], images: [], reel_url: "", source_url: "", power_from: null, power_to: null };
+if (!found) Astro.response.status = 404;
+const more = found ? await related((env as any).DB as D1Database, n, 3).catch(() => []) : [];
 const t = typeOf(n.type), tk = talukOf(n.taluk), d = districtOf(n.district || "namakkal")!;
+const facts = factsFor(n.facts, lang);
+/** a long detail (more than a short phrase) is shown under its label, left-aligned - easier to read on a phone than a ragged right-aligned block */
+const long = (v: string) => v.length > 36;
 const dName = lang === "ta" ? d.ta : d.en, brand = `${d.short_en} 360`;
 const pn = placeName(n, lang), place = tk && pn !== tk[lang] ? `${pn}, ${tk[lang]}` : pn;
 const body = (lang === "en" && n.body_en) || n.body_ta;
@@ -45,22 +52,23 @@ const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
   ...(tk ? [{ "@type": "ListItem", position: 3, name: tk[lang], item: `${origin}/${d.id}?taluk=${tk.id}` }] : []),
   { "@type": "ListItem", position: tk ? 4 : 3, name: title(n, lang).slice(0, 80) }] };
 ---
+{!found ? <Missing /> : (
 <Base lang={lang} title={title(n, lang)} description={body.slice(0, 160)} image={absPics[0]} path={`/news/${n.id}`} type="article" noindex={lang === "en" && !n.body_en} jsonld={[article, crumbs]} district={d.id}>
   <article class="-mx-4 mb-5 overflow-hidden border-line bg-surface sm:mx-auto sm:my-6 sm:max-w-[760px] sm:rounded-xl sm:border">
-    <figure class="relative aspect-video overflow-hidden border-b border-line bg-white">
-      <Fragment set:html={picTile(n, pics[0] ?? "", "size-full", false)} />
-      {n.images[0] && <figcaption class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-black/55 to-transparent px-3 pt-6 pb-2 text-[11.5px] font-medium text-white">
-        <span>✏️ {tr(lang, "sketchNote")}</span>
-        <a href={pics[0]} target="_blank" rel="noopener" class="shrink-0 rounded-md bg-white/90 px-2.5 py-2 font-semibold text-slate-900 hover:bg-white">📷 {tr(lang, "photo")}</a>
+    <figure class="border-b border-line">
+      <div class="relative aspect-video overflow-hidden bg-white"><Fragment set:html={picTile(n, pics[0] ?? "", "size-full", false)} /></div>
+      {pics[0] && <figcaption class="flex items-center justify-between gap-3 border-t border-line bg-raise py-1.5 pr-2 pl-4 text-[12.5px] leading-snug font-medium text-mute sm:pl-7">
+        <span><span aria-hidden="true">✏️</span> {tr(lang, "sketchNote")}</span>
+        <a href={pics[0]} target="_blank" rel="noopener" class="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2.5 font-semibold text-ink transition hover:border-accent hover:text-accent"><span aria-hidden="true">📷</span> {tr(lang, "photo")}</a>
       </figcaption>}
     </figure>
     <div class="px-4 pt-4 pb-6 sm:p-7">
-      <a href={back} class="inline-flex min-h-8 items-center text-[13px] font-semibold text-accent hover:underline">← {dName} {tr(lang, "back")}</a>
-      <p class="mt-3 flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-mute">
-        <span class:list={["size-2 rounded-full", t.bg]}></span><b class={t.text}>{t[lang]}</b> · {pn} · {lang === "ta" ? d.short_ta : d.short_en} · {when(n, lang)}
+      <a href={back} class="inline-flex min-h-10 items-center text-[13.5px] font-semibold text-accent hover:underline">← {dName} {tr(lang, "back")}</a>
+      <p class="mt-1.5 text-[13px] leading-relaxed font-semibold text-mute">
+        <span aria-hidden="true" class:list={["mr-1.5 inline-block size-2 rounded-full align-middle", t.bg]}></span><b class={t.text}>{t[lang]}</b>{[pn, lang === "ta" ? d.short_ta : d.short_en, when(n, lang)].filter((x, i, a) => x && a.indexOf(x) === i).map((x) => <Fragment> <span aria-hidden="true">·</span> <span class="whitespace-nowrap">{x}</span></Fragment>)}
       </p>
       <h1 class="mt-2 font-head text-[24px] leading-snug font-bold text-balance sm:text-[30px]">{title(n, lang)}</h1>
-      {paper && <a href={n.source_url} target="_blank" rel="noopener nofollow" class="mt-1 inline-flex min-h-8 items-center gap-1.5 text-[13.5px] font-semibold text-mute hover:text-accent">📰 {tr(lang, "source")}: <span class="text-ink underline decoration-line underline-offset-2">{paper}</span> ↗</a>}
+      {paper && <a href={n.source_url} target="_blank" rel="noopener nofollow" class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-[13.5px] font-semibold text-mute hover:text-accent"><span aria-hidden="true">📰</span> {tr(lang, "source")}: <span class="text-ink underline decoration-line underline-offset-2">{paper}</span> ↗</a>}
       {lang === "en" && !n.body_en && <p class="mt-2 text-sm font-medium text-mute">{tr(lang, "tamilOnly")}</p>}
       <div class="mt-4 space-y-4 text-[17px] leading-[1.85] sm:text-[17.5px]">
         {para.lead && <p class="border-l-4 border-accent pl-3 text-[18px] leading-[1.7] font-semibold sm:text-[19px]">{para.lead}</p>}
@@ -69,20 +77,22 @@ const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
 
       {pics.length > 1 && (
         <div class="mt-5 grid grid-cols-2 gap-2">
-          {pics.slice(1).map((src) => <a href={src} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-line bg-white"><Fragment set:html={sketchImg(src, "", "aspect-video w-full")} /></a>)}
+          {pics.slice(1).map((src, i) => <a href={src} target="_blank" rel="noopener" aria-label={`${tr(lang, "photoN")} ${i + 2}`} class="block overflow-hidden rounded-lg border border-line bg-white"><Fragment set:html={sketchImg(src, "", "aspect-video w-full", true, true)} /></a>)}
         </div>
       )}
 
-      <h2 class="mt-7 font-head text-base font-bold">📋 {tr(lang, "details")}</h2>
+      <h2 class="mt-7 font-head text-base font-bold"><span aria-hidden="true">📋</span> {tr(lang, "details")}</h2>
       <dl class="mt-2 divide-y divide-line rounded-lg border border-line bg-raise px-4 text-[14.5px]">
         <div class="flex justify-between gap-3 py-2.5"><dt class="font-medium text-mute">{tr(lang, "place")}</dt><dd class="text-right font-semibold">{place}</dd></div>
-        {n.facts.map((x) => x.label
-          ? <div class="flex justify-between gap-3 py-2.5"><dt class="font-medium text-mute">{x.label}</dt><dd class="text-right font-semibold">{x.value}</dd></div>
-          : <div class="flex gap-2 py-2.5"><dt class="text-accent">•</dt><dd class="font-medium leading-relaxed">{x.value}</dd></div>)}
+        {facts.map((x) => !x.label
+          ? <div class="flex gap-2 py-2.5"><dt aria-hidden="true" class="text-accent">•</dt><dd class="min-w-0 font-medium leading-relaxed [overflow-wrap:anywhere]">{x.value}</dd></div>
+          : long(x.value)
+          ? <div class="py-2.5"><dt class="text-[13px] font-medium text-mute">{x.label}</dt><dd class="mt-0.5 font-semibold leading-relaxed [overflow-wrap:anywhere]">{x.value}</dd></div>
+          : <div class="flex justify-between gap-3 py-2.5"><dt class="shrink-0 font-medium text-mute">{x.label}</dt><dd class="min-w-0 text-right font-semibold [overflow-wrap:anywhere]">{x.value}</dd></div>)}
       </dl>
 
       {plat.length > 0 && (<Fragment>
-        <h2 class="mt-7 font-head text-base font-bold">▶ {tr(lang, "watchOn")}</h2>
+        <h2 class="mt-7 font-head text-base font-bold"><span aria-hidden="true">▶</span> {tr(lang, "watchOn")}</h2>
         <div class="mt-2 grid gap-2 sm:grid-cols-3">
           {plat.map(([k, u]) => <a href={u} target="_blank" rel="noopener"
             class:list={["flex h-12 items-center justify-center gap-2 rounded-lg border border-line bg-surface font-semibold transition hover:border-current active:scale-[.98]", PLATFORM[k].cls]}>
@@ -118,3 +128,4 @@ const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
     </section>
   )}
 </Base>
+)}
