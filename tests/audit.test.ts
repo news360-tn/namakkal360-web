@@ -208,3 +208,11 @@ describe("list pages past the end", () => {
     expect(deep.outOfRange).toBe(true);
   });
 });
+
+describe("picture hosts allowed by the CSP", () => {
+  it("a fresh story's own R2 / Cloudinary picture is not blocked", async () => {
+    const { CSP } = await import("../src/lib/http");
+    const csp = String(CSP);
+    expect(csp).toContain("img-src 'self' data: https://*.r2.dev https://res.cloudinary.com");
+  });
+});

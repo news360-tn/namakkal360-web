@@ -17,7 +17,7 @@ export const authorized = (req: Request, key: string | undefined) => sameSecret(
 /** what the pages load: own files, Google Fonts (CSS + font files), inline theme/menu scripts and the pictures' inline fallbacks */
 export const CSP = [
   "default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:", "connect-src 'self'", "manifest-src 'self'",
+  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: https://*.r2.dev https://res.cloudinary.com", "connect-src 'self'", "manifest-src 'self'",
   "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "upgrade-insecure-requests",
 ].join("; ");
 export const SECURITY_HEADERS: Record<string, string> = {
