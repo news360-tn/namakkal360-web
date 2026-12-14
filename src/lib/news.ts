@@ -1,7 +1,7 @@
 /** Reading and writing stories in the D1 news store. */
 import { clean, dropOutro, factsFromCaption } from "./text";
 import { typeFromCategory, TYPES } from "./types";
-import { locate, districtOf, districtOfTaluk, rowId } from "./geo";
+import { locate, districtOf, districtOfTaluk, rowId, DISTRICTS } from "./geo";
 import { powerHours } from "./power";
 
 export interface News {
@@ -18,6 +18,8 @@ export interface News {
 }
 export interface Filter { district?: string; taluk?: string; place?: string; type?: string; date?: string; q?: string; page?: number }
 export const PAGE = 15;      // news per page
+/** the deepest list page that is read from the database; a later page is out of range (empty list, 404 page) */
+export const MAX_PAGE = 200;
 
 /** today in India (IST), YYYY-MM-DD */
 export const istDay = (offsetDays = 0, now = Date.now()) => new Date(now + 5.5 * 3600e3 + offsetDays * 864e5).toISOString().slice(0, 10);
@@ -34,9 +36,13 @@ export function sanitize(f: Record<string, string | null | undefined>): Filter {
     type: TYPES.find((t) => t.id === f.type)?.id,
     date: /^(today|yesterday|week|\d{4}-\d{2}-\d{2})$/.test(f.date ?? "") ? f.date! : undefined,
     q: (f.q ?? "").trim().slice(0, 60) || undefined,
-    page: Math.max(0, Math.min(200, parseInt(f.page ?? "0", 10) || 0)),
+    // the page asked for is kept as it is (a page past the end gives an empty list, never another page's news)
+    page: Math.max(0, Math.min(1e6, parseInt(f.page ?? "0", 10) || 0)),
   };
 }
+
+/** a searched % or _ is a plain character, not a LIKE wildcard */
+export const likeEscape = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
 export function whereOf(f: Filter, now = Date.now()): { sql: string; args: (string | number)[] } {
   const w: string[] = [], a: (string | number)[] = [];
@@ -48,18 +54,22 @@ export function whereOf(f: Filter, now = Date.now()): { sql: string; args: (stri
   else if (f.date === "yesterday") { w.push("day = ?"); a.push(istDay(-1, now)); }
   else if (f.date === "week") { w.push("day >= ?"); a.push(istDay(-6, now)); }
   else if (f.date) { w.push("day = ?"); a.push(f.date); }
-  if (f.q) { w.push("(title_ta LIKE ? OR title_en LIKE ? OR body_ta LIKE ?)"); const q = `%${f.q}%`; a.push(q, q, q); }
+  if (f.q) { w.push("(title_ta LIKE ? ESCAPE '\\' OR title_en LIKE ? ESCAPE '\\' OR body_ta LIKE ? ESCAPE '\\')"); const q = `%${likeEscape(f.q)}%`; a.push(q, q, q); }
   return { sql: w.length ? "WHERE " + w.join(" AND ") : "", args: a };
 }
 
-const parse = (r: any): News => ({ ...r, facts: JSON.parse(r.facts || "[]"), images: JSON.parse(r.images || "[]"), fb_url: r.fb_url ?? "", yt_url: r.yt_url ?? "", safe_kind: r.safe_kind ?? "", thumbs: Number(r.thumbs ?? 0) });
+const json = (v: string | null | undefined): unknown[] => { try { const x = JSON.parse(v || "[]"); return Array.isArray(x) ? x : []; } catch { return []; } };
+const parse = (r: any): News => ({ ...r, facts: json(r.facts) as News["facts"], images: json(r.images).filter((u): u is string => typeof u === "string"), fb_url: r.fb_url ?? "", yt_url: r.yt_url ?? "", safe_kind: r.safe_kind ?? "", thumbs: Number(r.thumbs ?? 0) });
 
 export async function list(db: D1Database, f: Filter): Promise<{ items: News[]; total: number }> {
   const { sql, args } = whereOf(f);
+  const page = f.page ?? 0;
+  const total = (await db.prepare(`SELECT COUNT(*) AS n FROM news ${sql}`).bind(...args).first<number>("n")) ?? 0;
+  // a page past the end reads no rows (a big OFFSET still walks every row before it)
+  if (page > MAX_PAGE || page * PAGE >= total) return { items: [], total };
   const rows = await db.prepare(`SELECT * FROM news ${sql} ORDER BY day DESC, time DESC LIMIT ? OFFSET ?`)
-    .bind(...args, PAGE, (f.page ?? 0) * PAGE).all();
-  const total = await db.prepare(`SELECT COUNT(*) AS n FROM news ${sql}`).bind(...args).first<number>("n");
-  return { items: (rows.results ?? []).map(parse), total: total ?? 0 };
+    .bind(...args, PAGE, page * PAGE).all();
+  return { items: (rows.results ?? []).map(parse), total };
 }
 
 /** today's / tomorrow's power cuts (pinned above the news) */
@@ -80,15 +90,19 @@ export async function counts(db: D1Database): Promise<Record<string, number>> {
   return Object.fromEntries((rows.results ?? []).map((r) => [r.taluk, r.n]));
 }
 
-/** per district: all stories, today's stories and the newest headline (for the district cards on the home page) */
-export interface DistrictStat { total: number; today: number; latest?: News }
+/** per district: today's stories and the newest headline (for the district cards on the home page).
+ *  Two small indexed reads per district (news_district: district, day, time), sent as one batch - never a scan of the whole table. */
+export interface DistrictStat { today: number; latest?: News }
 export async function districtStats(db: D1Database, now = Date.now()): Promise<Record<string, DistrictStat>> {
-  const rows = await db.prepare("SELECT district, COUNT(*) AS n, SUM(day = ?) AS t FROM news GROUP BY district")
-    .bind(istDay(0, now)).all<{ district: string; n: number; t: number }>();
+  const today = istDay(0, now);
+  const res = await db.batch(DISTRICTS.flatMap((d) => [
+    db.prepare("SELECT COUNT(*) AS n FROM news WHERE district = ? AND day = ?").bind(d.id, today),
+    db.prepare("SELECT * FROM news WHERE district = ? ORDER BY day DESC, time DESC LIMIT 1").bind(d.id)]));
   const out: Record<string, DistrictStat> = {};
-  for (const r of rows.results ?? []) out[r.district] = { total: r.n, today: r.t ?? 0 };
-  const latest = await db.prepare(`SELECT * FROM news n WHERE id = (SELECT id FROM news m WHERE m.district = n.district ORDER BY day DESC, time DESC LIMIT 1)`).all();
-  for (const r of latest.results ?? []) { const x = parse(r); (out[x.district] ??= { total: 0, today: 0 }).latest = x; }
+  DISTRICTS.forEach((d, i) => {
+    const n = Number((res[2 * i]?.results?.[0] as { n?: number } | undefined)?.n ?? 0), r = res[2 * i + 1]?.results?.[0];
+    if (n || r) out[d.id] = { today: n, ...(r ? { latest: parse(r) } : {}) };
+  });
   return out;
 }
 
@@ -110,7 +124,7 @@ export function toRow(s: Incoming): News {
   return {
     id: rowId(district, clean(s.story_id)), district, day: ist.slice(0, 10), time: ist.slice(11, 16), taluk, place, type,
     title_ta, title_en: clean(s.headline_en), body_ta, body_en: dropOutro(s.story_en ?? ""),
-    facts: factsFromCaption(s.caption ?? ""), images: (s.images ?? []).filter((u) => /^https:\/\//.test(u)).slice(0, 6),
+    facts: factsFromCaption(s.caption ?? ""), images: (Array.isArray(s.images) ? s.images : []).filter((u) => typeof u === "string" && /^https:\/\//.test(u)).slice(0, 6),
     reel_url: reel, source_url: /^https?:\/\//.test(s.source ?? "") ? s.source! : "",
     power_from: hours?.[0] ?? null, power_to: hours?.[1] ?? null,
     safe_kind: /^[a-z_]{2,20}(\+not_guilty)?$/.test(s.safe_kind ?? "") ? s.safe_kind! : "",
@@ -203,6 +217,34 @@ export async function saveThumbs(db: D1Database, items: ThumbUpdate[]): Promise<
   }
   return { saved, skipped };
 }
-/** the picture to show: the website's own copy when it has one, else the pipeline's link (which may be gone after 24 hours) */
-export const picOf = (n: { id: string; images: string[]; thumbs?: number }, i = 0) =>
-  (n.thumbs ?? 0) > i ? `/img/${encodeURIComponent(n.id)}/${i}` : n.images[i] ?? "";
+/** the picture to show: the website's own copy first. The pipeline's links (R2 / Cloudinary) are deleted after about 24 hours, so a
+ *  story's own link is used only while it is fresh (under 20 hours) and the copy is not stored yet; an older story without a stored
+ *  copy shows its type icon (and the site logo in shared links) instead of a dead picture. */
+export const FRESH_LINK_H = 20;
+type PicSrc = { id: string; thumbs?: number; images?: string[]; day?: string; time?: string };
+const isFresh = (n: PicSrc, now = Date.now()) => {
+  const t = Date.parse(`${n.day ?? ""}T${(n.time || "00:00").slice(0, 5)}:00+05:30`);
+  return Number.isFinite(t) && now - t < FRESH_LINK_H * 3600e3;
+};
+const linkOk = (u: unknown): u is string => typeof u === "string" && /^https:\/\//.test(u);
+export const picOf = (n: PicSrc, i = 0, now = Date.now()) => {
+  if (i >= 0 && i < Math.min(n.thumbs ?? 0, MAX_THUMBS)) return `/img/${encodeURIComponent(n.id)}/${i}`;
+  const u = (n.images ?? [])[i];
+  return i >= 0 && i < MAX_THUMBS && linkOk(u) && isFresh(n, now) ? u : "";
+};
+/** every picture to show, in order (stored copies, or a fresh story's own links) */
+export const picsOf = (n: PicSrc, now = Date.now()) =>
+  Array.from({ length: Math.min(Math.max(n.thumbs ?? 0, (n.images ?? []).length), MAX_THUMBS) }, (_, i) => picOf(n, i, now)).filter(Boolean);
+
+/** stories of the last days that still miss stored pictures (fewer copies than pictures, at most 3) - newest first.
+ *  The picture sync asks for this list instead of reading the newest news pages, so no story is skipped while its links still work. */
+export async function missingThumbs(db: D1Database, days = 2, now = Date.now(), limit = 300): Promise<{ id: string; images: string[]; thumbs: number }[]> {
+  const rows = await db.prepare(`SELECT id, images, thumbs FROM news WHERE day >= ?
+      AND thumbs < MIN(CASE WHEN json_valid(images) THEN json_array_length(images) ELSE 0 END, ${MAX_THUMBS})
+    ORDER BY day DESC, time DESC LIMIT ?`).bind(istDay(1 - Math.max(1, Math.min(3, days)), now), limit).all<{ id: string; images: string; thumbs: number }>();
+  return (rows.results ?? []).map((r) => {
+    let images: unknown = [];
+    try { images = JSON.parse(r.images || "[]"); } catch { /* bad row: no pictures */ }
+    return { id: r.id, images: (Array.isArray(images) ? images : []).filter((u) => typeof u === "string"), thumbs: Number(r.thumbs ?? 0) };
+  });
+}

@@ -1,6 +1,8 @@
 ---
 /* "/" - the all-district home. Old Namakkal links (/?taluk=rasipuram) move to their district page (/namakkal?taluk=rasipuram). */
+import { env } from "cloudflare:workers";
 import Home from "../components/Home.astro";
+import { loadListing } from "../lib/listing";
 import { districtOf, districtOfTaluk } from "../lib/geo";
 
 const sp = new URLSearchParams(Astro.url.search);
@@ -10,5 +12,7 @@ if (d) {
   const q = sp.toString();
   return Astro.redirect(`/${d.id}${q ? "?" + q : ""}`, 301);
 }
+const data = await loadListing((env as any).DB as D1Database, Astro.url);
+if (data.outOfRange) Astro.response.status = 404;
 ---
-<Home />
+<Home data={data} />

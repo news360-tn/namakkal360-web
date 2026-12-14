@@ -1,10 +1,14 @@
 ---
 /* "/namakkal", "/coimbatore", "/salem", "/erode", "/karur", "/tirupur", "/trichy" - one district's news */
+import { env } from "cloudflare:workers";
 import Home from "../components/Home.astro";
+import { loadListing } from "../lib/listing";
 import Missing from "../components/Missing.astro";
 import { districtOf } from "../lib/geo";
 
 const d = districtOf(Astro.params.district);
 if (!d) Astro.response.status = 404;
+const data = d ? await loadListing((env as any).DB as D1Database, Astro.url, d.id) : undefined;
+if (data?.outOfRange) Astro.response.status = 404;
 ---
-{d ? <Home district={d.id} /> : <Missing />}
+{d && data ? <Home district={d.id} data={data} /> : <Missing />}

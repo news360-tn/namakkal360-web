@@ -2,30 +2,22 @@
 /* News list for the whole site ("/": all 7 districts, with the district cards) or one district ("/coimbatore"):
    area banner -> area / town chips -> type + date -> pinned power cuts -> news, numbered pages.
    Every filter is a plain link, so any view can be shared and works without JavaScript. */
-import { env } from "cloudflare:workers";
 import Base from "../layouts/Base.astro";
+import Missing from "./Missing.astro";
 import { langOf, tr } from "../lib/i18n";
 import { DISTRICTS, districtOf, talukOf, placeOf } from "../lib/geo";
 import { TYPES, typeOf } from "../lib/types";
-import { sanitize, list, powerAlerts, districtStats, PAGE, type Filter } from "../lib/news";
+import type { Filter } from "../lib/news";
+import type { Listing } from "../lib/listing";
 import { cardHtml, leadHtml, alertHtml, when, title as titleOf } from "../lib/card";
 import { siteOrigin } from "../lib/site";
 
-interface Props { district?: string }
+interface Props { district?: string; data: Listing }
 const url = Astro.url, sp = url.searchParams;
 const lang = langOf(sp.get("lang") ?? Astro.cookies.get("lang")?.value);
-const f = sanitize({ ...Object.fromEntries(sp), district: Astro.props.district });
+const { f, pg, items, total, alerts, stats, pages, outOfRange } = Astro.props.data;
 const d = districtOf(f.district);
 const hub = !d;      // the all-district home page
-const db = (env as any).DB as D1Database;
-// numbered pages, 15 news each (?page=2); power-cut notices are pinned on page 1
-const pg = Math.max(1, Math.min(500, parseInt(sp.get("page") ?? "1", 10) || 1));
-const [{ items, total }, alerts, stats] = await Promise.all([
-  list(db, { ...f, page: pg - 1 }),
-  // pinned power cuts belong to the plain list: not to a search (they are not search results) and not to a past day
-  pg > 1 || f.q || (f.date && !["today", "week"].includes(f.date)) || (f.type && f.type !== "power") ? Promise.resolve([]) : powerAlerts(db, f),
-  hub && pg === 1 ? districtStats(db) : Promise.resolve({} as Awaited<ReturnType<typeof districtStats>>)]);
-const pages = Math.max(1, Math.ceil(total / PAGE));
 const rest = items.filter((n) => !alerts.some((a) => a.id === n.id));
 
 const tk = f.taluk ? talukOf(f.taluk) : undefined;
@@ -70,7 +62,7 @@ for (let i = 1; i <= pages; i++) {
 const base = f.taluk ? `${home}?taluk=${f.taluk}` : home;
 const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${pg}` : base;
 ---
-<Base lang={lang} path={canonicalPath} noindex={!!(f.place || f.type || f.date || f.q)} district={d?.id}
+{outOfRange ? <Missing /> : <Base lang={lang} path={canonicalPath} noindex={!!(f.place || f.type || f.date || f.q)} district={d?.id}
   title={tk ? `${tk[lang]} ${tr(lang, "stories")}` : d ? `${dName} ${tr(lang, "districtNews")}` : undefined}
   description={tk ? `${tk[lang]}: ${tk.places.map((p) => p[lang]).join(", ")} - ${dName} ${tr(lang, "aboutOne")}`
     : d ? `${dName} ${tr(lang, "aboutOne")} ${taluks.map((t) => t[lang]).join(", ")}.` : undefined}
@@ -206,13 +198,15 @@ const canonicalPath = pg > 1 ? `${base}${base.includes("?") ? "&" : "?"}page=${p
     class="pointer-events-none fixed right-4 bottom-5 z-40 grid size-[46px] translate-y-2.5 place-items-center rounded-full bg-accent text-accent-ink opacity-0 shadow-lg transition data-[on]:pointer-events-auto data-[on]:translate-y-0 data-[on]:opacity-100">
     <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
-</Base>
+</Base>}
 
 <script>
   // back-to-top, "my area" (kept only in this browser)
-  const top = document.getElementById("toTop")!;
-  addEventListener("scroll", () => top.toggleAttribute("data-on", scrollY > 600), { passive: true });
-  top.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const top = document.getElementById("toTop");      // not there on the "not found" page
+  if (top) {
+    addEventListener("scroll", () => top.toggleAttribute("data-on", scrollY > 600), { passive: true });
+    top.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
 
   const star = document.getElementById("star");
   const mine = (() => { try { return localStorage.getItem("n360area") || ""; } catch { return ""; } })();

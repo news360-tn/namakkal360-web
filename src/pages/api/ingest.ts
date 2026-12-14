@@ -3,13 +3,13 @@
  *  no district = Namakkal); it is stored at once and shows on the site. */
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { authorized } from "../../lib/http";
 import { toRow, upsert, type Incoming } from "../../lib/news";
 import { districtOf } from "../../lib/geo";
 
 export const POST: APIRoute = async ({ request }) => {
   const key = (env as any).INGEST_KEY as string | undefined;
-  const auth = request.headers.get("authorization") ?? "";
-  if (!key || auth !== `Bearer ${key}`) return Response.json({ error: "unauthorized" }, { status: 401 });
+  if (!(await authorized(request, key))) return Response.json({ error: "unauthorized" }, { status: 401 });
   let data: unknown;
   try { data = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
   const stories = (Array.isArray(data) ? data : [data]) as Incoming[];

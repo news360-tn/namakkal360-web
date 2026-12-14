@@ -45,7 +45,9 @@ news360-autopost posts a reel on Instagram
 
 ## Secrets and settings (values never in the repo)
 
-`.env` (local, git-ignored): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, INGEST_KEY. On Cloudflare: secret `INGEST_KEY` on worker `www`.
+`.env` (local, git-ignored): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, INGEST_KEY. On Cloudflare: secret `INGEST_KEY` on worker `www`;
+secret `PROXY_SECRET` (one long random value) on worker `www` AND on the Pages project `news360-tn` - it tells the worker a request came
+through the public address; without it every page says `noindex`.
 The same key is the GitHub secret `WEBSITE_INGEST_KEY` in news360-autopost.
 
 ## Run, test, deploy

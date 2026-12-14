@@ -7,7 +7,7 @@ import { get, related } from "../../lib/news";
 import { typeOf } from "../../lib/types";
 import { talukOf, districtOf } from "../../lib/geo";
 import { cardHtml, icon, placeName, title, when, links, PLATFORM, platformSvg, sketchImg, picTile } from "../../lib/card";
-import { sourceName, picOf, type News } from "../../lib/news";
+import { sourceName, picsOf, type News } from "../../lib/news";
 import { safeLine, CORRECTION } from "../../lib/safe";
 import { siteOrigin } from "../../lib/site";
 import { paragraphs, factsFor } from "../../lib/text";
@@ -31,7 +31,8 @@ const origin = siteOrigin(Astro.url);
 const shareUrl = new URL(`/news/${n.id}`, origin).href;
 const paper = sourceName(n.source_url, lang);
 const plat = links(n);
-const pics = n.images.map((_, i) => picOf(n, i));
+// only the pictures the website holds itself: the pipeline's links are gone after about a day (og:image falls back to the logo)
+const pics = picsOf(n);
 const absPics = pics.map((u) => (u.startsWith("/") ? new URL(u, origin).href : u));
 const newsDay = new Date(n.day + "T00:00:00").toLocaleDateString(lang === "ta" ? "ta-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
 const back = lang === "en" ? `/${d.id}?lang=en` : `/${d.id}`;

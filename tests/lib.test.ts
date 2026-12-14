@@ -238,9 +238,9 @@ describe("safe note (the same lines as the social-media source comment)", () => 
 
 describe("pencil sketch pictures (no AI images)", () => {
   it("every news photo uses the #sketch filter, the placeholder icon does not", () => {
-    const withImg = toRow({ story_id: "RN-4", headline_ta: "x", images: ["https://img.example/a.jpg"] } as any);
+    const withImg = { ...toRow({ story_id: "RN-4", headline_ta: "x", images: ["https://img.example/a.jpg"] } as any), thumbs: 1 };
     expect(card(withImg, "ta")).toContain("filter:url(#sketch)");
-    expect(card({ ...withImg, images: [] }, "ta")).not.toContain("#sketch");
+    expect(card({ ...withImg, thumbs: 0, day: "2026-12-01", time: "10:00" }, "ta")).not.toContain("#sketch");
   });
 });
 
@@ -257,12 +257,12 @@ describe("saving news before the database update", () => {
 });
 
 describe("the website keeps its own pictures", () => {
-  it("picOf uses the website's copy when it has one, else the pipeline's link", async () => {
+  it("picOf uses only the website's copy - never the pipeline's link, which is deleted after a day", async () => {
     const { picOf } = await import("../src/lib/news");
-    expect(picOf({ id: "CBE-RN-1", images: ["https://r2/a.jpg", "https://r2/b.jpg"], thumbs: 1 }, 0)).toBe("/img/CBE-RN-1/0");
-    expect(picOf({ id: "CBE-RN-1", images: ["https://r2/a.jpg", "https://r2/b.jpg"], thumbs: 1 }, 1)).toBe("https://r2/b.jpg");
-    expect(picOf({ id: "RN-2", images: ["https://r2/a.jpg"] }, 0)).toBe("https://r2/a.jpg");
-    expect(picOf({ id: "RN-2", images: [] }, 0)).toBe("");
+    expect(picOf({ id: "CBE-RN-1", images: ["https://r2/a.jpg", "https://r2/b.jpg"], thumbs: 1 } as any, 0)).toBe("/img/CBE-RN-1/0");
+    expect(picOf({ id: "CBE-RN-1", images: ["https://r2/a.jpg", "https://r2/b.jpg"], thumbs: 1 } as any, 1)).toBe("");
+    expect(picOf({ id: "RN-2", images: ["https://r2/a.jpg"] } as any, 0)).toBe("");
+    expect(picOf({ id: "RN-2", images: [] } as any, 0)).toBe("");
   });
   it("a card with a stored copy points at /img and has a fallback icon behind the picture", () => {
     const n = { ...toRow({ story_id: "RN-3", headline_ta: "x", images: ["https://r2/a.jpg"] } as any), thumbs: 1 };
@@ -304,9 +304,10 @@ describe("news-site layout: lead story and more news", () => {
 describe("SEO: the workers.dev duplicate is not indexed", () => {
   it("a direct workers.dev request is flagged, one through the public address is not", async () => {
     const { isDirectWorker } = await import("../src/lib/site");
-    expect(isDirectWorker(new Request("https://www.namakkal360.workers.dev/namakkal"))).toBe(true);
-    expect(isDirectWorker(new Request("https://www.namakkal360.workers.dev/namakkal", { headers: { "x-forwarded-host": "news360-tn.pages.dev" } }))).toBe(false);
-    expect(isDirectWorker(new Request("https://news360-tn.pages.dev/namakkal"))).toBe(false);
+    const w = "https://www.namakkal360.workers.dev/namakkal";
+    expect(await isDirectWorker(new Request(w), "s3cret")).toBe(true);
+    expect(await isDirectWorker(new Request(w, { headers: { "x-proxy-secret": "s3cret" } }), "s3cret")).toBe(false);
+    expect(await isDirectWorker(new Request("https://news360-tn.pages.dev/namakkal"), "s3cret")).toBe(false);
   });
 });
 
