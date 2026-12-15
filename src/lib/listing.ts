@@ -19,6 +19,7 @@ export async function loadListing(db: D1Database, url: URL, district?: string): 
     // pinned power cuts belong to the plain list: not to a search (they are not search results) and not to a past day
     pg > 1 || f.q || (f.date && !["today", "week"].includes(f.date)) || (f.type && f.type !== "power") ? Promise.resolve([]) : powerAlerts(db, f),
     hub && pg === 1 ? districtStats(db) : Promise.resolve({} as Record<string, DistrictStat>)]);
-  const pages = Math.max(1, Math.ceil(total / PAGE));
+  // never more pages than are read from the database (page MAX_PAGE + 1 is the last one): the pager must not link to a 404
+  const pages = Math.min(MAX_PAGE + 1, Math.max(1, Math.ceil(total / PAGE)));
   return { f, pg, items, total, alerts, stats, pages, outOfRange: pg > pages };
 }

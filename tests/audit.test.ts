@@ -207,6 +207,12 @@ describe("list pages past the end", () => {
     const deep = await loadListing({} as any, new URL("https://x/?page=500"));      // never touches the database
     expect(deep.outOfRange).toBe(true);
   });
+  it("the pager never counts past the deepest page read from the database (3608 stories: 201 pages, not 241)", async () => {
+    const { loadListing } = await import("../src/lib/listing");
+    const big = await loadListing(db(3608), new URL("https://x/"));
+    expect(big.pages).toBe(201);
+    expect((await loadListing(db(3608), new URL("https://x/?page=201"))).outOfRange).toBe(false);
+  });
 });
 
 describe("picture hosts allowed by the CSP", () => {
