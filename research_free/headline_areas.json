@@ -1,0 +1,2673 @@
+{
+ "district": "Namakkal",
+ "note": "Headline area candidates for power-cut news (Namakkal). Not yet used by code. Source: uploaded Tamil list of Namakkal district areas (postal directory names); no search or view weights yet.",
+ "areas": [
+  {
+   "name_ta": "நாமக்கல்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நாமக்கல் கோட்டை",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நாமக்கல் பஜார்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நாமக்கல் பழைய பேருந்து நிலையம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நாமக்கல் புதிய பேருந்து நிலையம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "தில்லைபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "திருச்செங்கோடு சாலை",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "மோகனூர் சாலை",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "சேலம் சாலை",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பரமத்தி சாலை",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "ராமாபுரம்புதூர்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "சந்தைப்பேட்டைபுதூர்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நடராஜபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "சன்னியாசிக்கரடு",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "கணேசபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "கொசவம்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "லத்துவாடி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பெரியப்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "ரெட்டிப்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "போடிநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பொம்மசமுத்திரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "வள்ளிபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "நல்லிபாளையம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "எர்ணாபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "முதலைப்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "சிலுவம்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "தும்மங்குறிச்சி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பாப்பிநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "மாவட்ட நீதிமன்றப் பகுதி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "வசந்தபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "துசூர்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "புதுச்சத்திரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "எருமப்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "அலங்காநத்தம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "கொங்கணிப்பட்டி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பொன்னேரி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "வரதராஜபுரம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "வடவத்தூர்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "பாண்டமங்கலம்",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "கலங்காணி",
+   "name_en": null,
+   "group": "city",
+   "taluk": "Namakkal city & suburbs",
+   "priority": 1
+  },
+  {
+   "name_ta": "ராசிபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "ராசிபுரம் பஜார்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "நாமகிரிப்பேட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வெண்ணந்தூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பட்டணம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "முத்துகாப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குருசாமிபாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "காக்காவேரி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அத்தனூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆட்டையாம்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பிள்ளாநல்லூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சிங்கலாந்தபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "புதுப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "காளப்பநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மெட்டாலா",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "முள்ளுக்குறிச்சி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மூலக்குறிச்சி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "உனந்தாங்கல்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "நாரைக்கிணறு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெயில்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அரியூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கொல்லிமலை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "செம்மேடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சோளக்காடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "திண்டமங்கலம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வடுகம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மலவேப்பங்குட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கண்ணூர்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ரெட்டிப்புதூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சீராப்பள்ளி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மங்களபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆயில்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "தம்மம்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெரியாக்கொம்பை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பேரப்பஞ்சோலை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "உலிபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கீரிப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சின்னமநாயக்கன்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "ராசிபுரம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "திருச்செங்கோடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "திருச்செங்கோடு வடக்கு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "திருச்செங்கோடு தெற்கு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கைலாசம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "எலச்சிபாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மல்லசமுத்திரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மோர்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குமாரமங்கலம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பரமத்தி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வேலூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஜேடர்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பொத்தனூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கபிலர்மலை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கண்டம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கவுண்டம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "இருக்கூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குப்பாண்டம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "இளையாம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சோளசிராமணி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மொளசி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "எளம்பள்ளி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆனங்கூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "தேவனாங்குறிச்சி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அனிமூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "எம்மாப்பள்ளி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கூட்டப்பள்ளி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சீதாராம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சின்னமணலி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெரியமணலி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கொக்கராயன்பேட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "படைவீடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பள்ளக்காபாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வையப்பமலை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ராமதேவன்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சித்தம்பூண்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சுள்ளிப்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சூரியம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "திருச்செங்கோடு பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பரமத்தி வேலூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "நன்செய் இடையாறு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கள்ளங்காட்டுவலசு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "உஞ்சப்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "உஞ்சனை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பஞ்சமாதேவி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மோகனூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மோகனூர் வடக்கு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆரியூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குமரிபாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஓருவந்தூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சேவிட்டுரங்கம்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெட்டப்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "நஞ்சை இடையாறு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "புன்ஜை இடையாறு கீழ்முகம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பில்லிக்கல்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கோக்கராயன்பேட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பாப்பம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பள்ளிபாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பள்ளிபாளையம் அக்ரஹாரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "காவேரி ரயில் நிலையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "எலந்தகுட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆலம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சவுதாபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சமயசங்கிலி அக்ரஹாரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பரமத்தி வேலூர் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சேந்தமங்கலம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "பேளுக்குறிச்சி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கலப்பநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆண்டாபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அரசநத்தம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அரூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அவல்நாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கோனங்கிப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "கவக்காரப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "முத்தன்செட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பொட்டிரெட்டிப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "புதுக்கோட்டை",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "தாத்தாத்திரிபுரம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பச்சல்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "நவனிப்பள்ளிப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "முசிறி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வேப்பம்பட்டிபுதூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "சேந்தமங்கலம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அரியூர்காஷ்பா",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "அடுக்கம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "ஆலத்தூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சித்தூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "தேவனூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "எடப்புளிநாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குண்டுநாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குண்டூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மெக்கினிக்காடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "மேல்காளிங்கம்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "நாவக்காடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெரியக்கோவிலூர்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "பெரக்கரைநாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "செல்வூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "சுந்தக்காட்டுப்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "தின்னனூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "திருப்புளிநாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "துவராப்பள்ளம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வலப்பூர்நாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வலவந்திநாடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "வீரகனூர்பட்டி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "குறிஞ்சிக்காடு",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "கொல்லிமலை பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "புன்ஜை இடையாறு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மோகனூர் – நாமக்கல் கிராமப்புறப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நஞ்சை புகழூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மோகனூர் – நாமக்கல் கிராமப்புறப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "இராமதேவன்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மோகனூர் – நாமக்கல் கிராமப்புறப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கந்தம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மோகனூர் – நாமக்கல் கிராமப்புறப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எளையாம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மோகனூர் – நாமக்கல் கிராமப்புறப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எஸ்.பி.பி. காலனி",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பள்ளிபாளையம் பகுதிகள்",
+   "priority": 2
+  },
+  {
+   "name_ta": "வீரனம்பாளையம்",
+   "name_en": null,
+   "group": "taluk",
+   "taluk": "பள்ளிபாளையம் பகுதிகள்",
+   "priority": 3
+  },
+  {
+   "name_ta": "அகரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அக்ரஹாரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அக்கலாம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அக்கரைப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அக்கியம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆலம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆலங்காநத்தம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆளவாய்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அணைப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆண்டகளூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆண்டிபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அனிச்சம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அனியாபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அரியகவுண்டம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அரியூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அட்டவணை இறையமங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "அவனாசிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "போடிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பொம்மன்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சந்திரசேகரபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சிதம்பரப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சின்னதாம்பிபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சித்தலந்தூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தேவராயபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஈ.புதுப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எலநகர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எலையாம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஏலூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எரம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "காந்தி ஆசிரமம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "காந்திபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "இலுப்பிலி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஈஸ்வரமூர்த்திபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கே.புதுப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கடச்சநல்லூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கடப்பள்ளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கடிராநல்லூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கலிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கலியனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கல்கட்டானூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கல்குறிச்சி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கல்யாணி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "காமராஜ்நகர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கம்மாளப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கனவாய்ப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கரடிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "காரைக்குறிச்சி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கரிச்சிப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கர்குடல்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கருமனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கருமாபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கருங்கல்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கருவேப்பம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கத்தனாசம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கத்தூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கீழப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கீழ்சாத்தம்பூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கிராம்பூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொடூர் மிட்டா",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொக்கலை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொளங்கொண்டை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொளாரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொளத்துப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொளிக்கல்நத்தம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொமாரபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கோணங்கிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொண்டலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொண்டநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொண்டரசம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொன்னையார்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கோனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கூடச்சேரி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கூனவேலம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கூத்தம்பூண்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கோசவம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கோசவம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொத்தமங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "கொட்டப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குச்சிப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குலக்காட்டுப்புதூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குள்ளநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குன்னமலை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குன்னத்தூர் அய்யம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குப்புச்சிபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குருக்கபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குரும்பலமகாதேவி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "குழிவளவு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மணியனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மரப்பரை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மரூர்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மசக்காளிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மாத்துருட்டு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மாவுரெட்டிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மேல்கல்லுப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மேலூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மேட்டுப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மின்னக்கல் அக்ரஹாரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மின்னாம்பள்ளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மொடமங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மொளிப்பள்ளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "மூலப்பள்ளிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "முஞ்சனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "முத்துகாளிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நடந்தை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நடுகொம்பை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நல்லகுமாரம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நாமக்கல் மாவட்ட நீதிமன்றம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "நவலடிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஓ.ராஜபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஓ.சவுதாபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஓடுவங்குறிச்சி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பி.மேட்டூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பச்சுடையாம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பழமேடு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பழனியப்பனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பழந்தின்னிப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பாலப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பழையபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பரளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பருத்திப்பள்ளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பட்லூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பட்டணம் முனியப்பம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பட்டத்தியான்குட்டை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பவித்திரம்புதூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பவித்திரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பேரக்கரைநாடு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பெரியகொம்பை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பெரியகோவிலூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பெரியபட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பெரியசோழிபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பிள்ளநத்தம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பிள்ளூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பிராந்தகம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "பொட்டணம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "புதுப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "புல்லகவுண்டன்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "புஞ்சை இடையாறு கீழ்முகம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஆர்.கொமாரபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ராமநாதபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ராமாபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எஸ்.உடுப்பம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "எஸ்.வாழவந்தி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சப்பையாபுரம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சர்க்கார் நாட்டாமங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சத்தியநாயக்கன்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சீராம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சீதாராமபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "செல்லப்பம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சேலூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சேலூர்நாடு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "செருக்கலை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "செவந்திப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "செவிட்டுரங்கம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "செண்பகாதேவி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சிங்கிலியன்கொம்பை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சிறுமொளசி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சிறுநல்லிக்கோவில்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "சுல்தான்பேட்டை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "த.ஜேடர்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தளம்பாடி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தாத்தையங்கார்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தலிகை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தண்டகவுண்டன்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தண்ணீர்ப்பந்தல்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தெங்கல்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தெத்துக்காடு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "திடுமல்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "திம்மநாயக்கன்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "திருமங்கலம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தொக்கவாடி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தொப்பப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தொட்டியப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தொட்டிவலசு",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "துத்திக்குளம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "துத்திப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "திருமலைப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "திருமனூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "தோளூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "உஞ்சநைக்கவுண்டம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "உப்புப்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வடகரையாத்தூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வடுகம்பாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வலவந்திகொம்பை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வளையப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வரகூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வட்டூர்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வேலகவுண்டம்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வெள்ளக்கல்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வெங்கரை",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வேப்பிலைப்பட்டி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வெட்டம்பாடி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "வில்லிபாளையம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "விசாணம்",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  },
+  {
+   "name_ta": "ஜமீன் ஏளம்பள்ளி",
+   "name_en": null,
+   "group": "village",
+   "taluk": "மற்ற கிராமங்கள் மற்றும் அஞ்சல் அலுவலகப் பகுதிகள்",
+   "priority": 4
+  }
+ ]
+}
