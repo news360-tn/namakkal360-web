@@ -63,6 +63,7 @@ set -a && . ./.env && set +a && npx wrangler deploy                     # put th
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-15 | `d32ac29` | Paging: the pager stops at the deepest page read (201), not the full count (241 linked to 404 pages); API more=false past it |
 | 2026-12-14 | `1234b27` | CSP: allow story pictures from R2 and Cloudinary (new stories showed blocked images) |
 | 2026-12-14 | `113d9aa` | Site fixes: pictures, database reads, headers, paging, key checks |
 | 2026-11-29 | `8af0f90` | Website review: layout, reading, accessibility and search fixes (phone + desktop) |
@@ -92,7 +93,6 @@ set -a && . ./.env && set +a && npx wrangler deploy                     # put th
 | 2026-10-27 | `ef02855` | Site address: www.namakkal360.workers.dev |
 | 2026-10-27 | `5f40530` | Online D1 database id |
 | 2026-10-27 | `14db226` | Namakkal 360 website: Astro + Tailwind CSS on Cloudflare Workers with D1 news store, area/type/date filters, story pages, news API and pipeline ingest; design system |
-| 2026-10-27 | `6d1b3dd` | Initial commit |
 <!-- recent-changes:end -->
 
 ## 7 districts on one site (22 Nov 2026)
