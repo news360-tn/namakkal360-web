@@ -63,6 +63,8 @@ set -a && . ./.env && set +a && npx wrangler deploy                     # put th
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `ff85bfc` | Story pictures labelled as AI illustrations (from 9 Dec) or representative pictures, not 'original photo' |
+| 2026-12-15 | `6cc9898` | power-cut: namakkal district area candidates (data only) |
 | 2026-12-15 | `d32ac29` | Paging: the pager stops at the deepest page read (201), not the full count (241 linked to 404 pages); API more=false past it |
 | 2026-12-14 | `1234b27` | CSP: allow story pictures from R2 and Cloudinary (new stories showed blocked images) |
 | 2026-12-14 | `113d9aa` | Site fixes: pictures, database reads, headers, paging, key checks |
@@ -91,8 +93,6 @@ set -a && . ./.env && set +a && npx wrangler deploy                     # put th
 | 2026-10-27 | `7da0a04` | Mobile: news type and place stay on one line |
 | 2026-10-27 | `dcf4681` | SEO: canonical + Tamil/English hreflang, social cards, robots rules, NewsArticle/Breadcrumb/Organization data, sitemap, Google News sitemap, robots.txt, web app manifest |
 | 2026-10-27 | `ef02855` | Site address: www.namakkal360.workers.dev |
-| 2026-10-27 | `5f40530` | Online D1 database id |
-| 2026-10-27 | `14db226` | Namakkal 360 website: Astro + Tailwind CSS on Cloudflare Workers with D1 news store, area/type/date filters, story pages, news API and pipeline ingest; design system |
 <!-- recent-changes:end -->
 
 ## 7 districts on one site (22 Nov 2026)
