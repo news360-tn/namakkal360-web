@@ -47,6 +47,9 @@ const article = {
   ...(n.source_url ? { isBasedOn: n.source_url } : {}),
   publisher: { "@type": "NewsMediaOrganization", name: "News 360", logo: { "@type": "ImageObject", url: new URL("/logo-512.png", origin).href } },
 };
+// owner 16 Dec: every picture since 9 Dec is made by AI (the source paper's photos are never used) - labelled so; older stories:
+// "a representative picture" (some of them may still show the paper's photo)
+const aiPic = String(n?.day ?? "") >= "2026-12-09";
 const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
   { "@type": "ListItem", position: 1, name: "News 360", item: origin + "/" },
   { "@type": "ListItem", position: 2, name: dName, item: `${origin}/${d.id}` },
@@ -59,8 +62,8 @@ const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
     <figure class="border-b border-line">
       <div class="relative aspect-video overflow-hidden bg-white"><Fragment set:html={picTile(n, pics[0] ?? "", "size-full", false)} /></div>
       {pics[0] && <figcaption class="flex items-center justify-between gap-3 border-t border-line bg-raise py-1.5 pr-2 pl-4 text-[12.5px] leading-snug font-medium text-mute sm:pl-7">
-        <span><span aria-hidden="true">✏️</span> {tr(lang, "sketchNote")}</span>
-        <a href={pics[0]} target="_blank" rel="noopener" class="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2.5 font-semibold text-ink transition hover:border-accent hover:text-accent"><span aria-hidden="true">📷</span> {tr(lang, "photo")}</a>
+        <span><span aria-hidden="true">✏️</span> {tr(lang, aiPic ? "sketchNote" : "sketchNoteOld")}</span>
+        <a href={pics[0]} target="_blank" rel="noopener" class="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2.5 font-semibold text-ink transition hover:border-accent hover:text-accent"><span aria-hidden="true">📷</span> {tr(lang, aiPic ? "photo" : "photoOld")}</a>
       </figcaption>}
     </figure>
     <div class="px-4 pt-4 pb-6 sm:p-7">
